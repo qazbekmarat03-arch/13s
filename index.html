@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytical Geometry Test</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- KaTeX for LaTeX rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css" xintegrity="sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvMSzV1TfBERk" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" xintegrity="sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" xintegrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .katex {
+            font-size: 1.1em;
+        }
+        .solution {
+            display: none; /* Hide solution by default */
+        }
+        .problem-card {
+            transition: box-shadow 0.3s ease-in-out;
+        }
+        .problem-card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        /* Styles for validation */
+        .problem-card.correct {
+            border: 2px solid #10B981; /* Green-500 */
+            background-color: #F0FDF4;
+        }
+        .problem-card.incorrect {
+            border: 2px solid #EF4444; /* Red-500 */
+            background-color: #FEF2F2;
+        }
+        .options-container label {
+            display: block;
+            padding: 0.75rem;
+            border: 1px solid #e5e7eb;
+            border-radius: 0.5rem;
+            margin-top: 0.5rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .options-container label:hover {
+            background-color: #f9fafb;
+        }
+        .options-container input[type="radio"] {
+            margin-right: 0.75rem;
+        }
+        /* Style for the correct answer label after checking */
+        .correct-answer-label {
+            font-weight: 700;
+            color: #10B981; /* Green-500 */
+            border-color: #10B981 !important;
+            background-color: #F0FDF4 !important;
+        }
+        /* Style for the selected wrong answer label */
+        .incorrect-answer-label {
+             font-weight: 700;
+             color: #EF4444; /* Red-500 */
+             border-color: #EF4444 !important;
+             background-color: #FEF2F2 !important;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <header class="bg-white shadow-md sticky top-0 z-10">
+        <div class="container mx-auto px-6 py-4">
+            <h1 class="text-3xl font-bold text-gray-900">Аналитикалық геометрия: Тест</h1>
+            <p class="mt-2 text-gray-600">Түзу және шеңбер</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-8">
+        <!-- Test form will be injected here -->
+        <form id="test-form" class="space-y-6"></form>
+
+        <!-- Controls and Results -->
+        <div class="container mx-auto px-6 py-8 text-center">
+            <button id="check-btn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-8 rounded-lg text-lg transition-colors duration-300">
+                Тексеру
+            </button>
+            <div id="results-container" class="mt-6 p-6 bg-white rounded-lg shadow-md text-2xl" style="display: none;">
+                <!-- Results will be injected here -->
+            </div>
+            <button id="retry-btn" class="mt-4 bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-8 rounded-lg text-lg" style="display: none;">
+                Қайта тапсыру
+            </button>
+        </div>
+    </main>
+    
+    <footer class="text-center py-6 text-gray-500">
+        <p>Interactive test generated from your document.</p>
+    </footer>
+
+    <script>
+        const problems = [
+            {
+                id: 1,
+                question: '$A(1;5)$ және $B(5;1)$ кесіндісінің ортасы C нүктесі болса, C нүктесінің координатасын табыңыз.',
+                options: ['$(3, 3)$', '$(6, 6)$', '$(4, 4)$', '$(2.5, 2.5)$'],
+                correctAnswer: '$(3, 3)$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Кесіндінің ортасының координаталарын табу үшін келесі формуланы қолданамыз:</p>
+                    $$ C(x_c, y_c) = \\left( \\frac{x_a + x_b}{2}, \\frac{y_a + y_b}{2} \\right) $$
+                    <p>Берілген нүктелердің координаталарын формулаға қоямыз:</p>
+                    $$ x_c = \\frac{1 + 5}{2} = \\frac{6}{2} = 3 $$
+                    $$ y_c = \\frac{5 + 1}{2} = \\frac{6}{2} = 3 $$
+                    <p class="font-bold">Жауабы: C нүктесінің координаталары: $(3, 3)$.</p>
+                `
+            },
+            {
+                id: 2,
+                question: '$A(4;-2)$ және $B(6;2)$ кесіндісінің ортасы C нүктесі болса, C нүктесінің координатасын табыңыз.',
+                options: ['$(5, 0)$', '$(10, 0)$', '$(5, 2)$', '$(2, 0)$'],
+                correctAnswer: '$(5, 0)$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Кесіндінің ортасының формуласын қолданамыз:</p>
+                    $$ C(x_c, y_c) = \\left( \\frac{x_a + x_b}{2}, \\frac{y_a + y_b}{2} \\right) $$
+                    $$ x_c = \\frac{4 + 6}{2} = \\frac{10}{2} = 5 $$
+                    $$ y_c = \\frac{-2 + 2}{2} = \\frac{0}{2} = 0 $$
+                    <p class="font-bold">Жауабы: C нүктесінің координаталары: $(5, 0)$.</p>
+                `
+            },
+            {
+                id: 3,
+                question: '$A(7;-3)$ және $B(3;-1)$ кесіндісінің ортасы C нүктесі болса, C нүктесінің координатасын табыңыз.',
+                options: ['$(5, -2)$', '$(10, -4)$', '$(4, -1)$', '$(5, -1)$'],
+                correctAnswer: '$(5, -2)$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    $$ x_c = \\frac{7 + 3}{2} = \\frac{10}{2} = 5 $$
+                    $$ y_c = \\frac{-3 + (-1)}{2} = \\frac{-4}{2} = -2 $$
+                    <p class="font-bold">Жауабы: C нүктесінің координаталары: $(5, -2)$.</p>
+                `
+            },
+            {
+                id: 4,
+                question: 'Координат басы AK кесіндісін қақ бөледі. $A(3;3)$ болса, K нүктесінің координаттарын табыңыз.',
+                options: ['$(-3, -3)$', '$(0, 0)$', '$(3, -3)$', '$(1.5, 1.5)$'],
+                correctAnswer: '$(-3, -3)$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Координат басы $O(0,0)$ нүктесі. Егер O нүктесі AK кесіндісінің ортасы болса, онда:</p>
+                    $$ x_o = \\frac{x_a + x_k}{2} \\implies 0 = \\frac{3 + x_k}{2} \\implies x_k = -3 $$
+                    $$ y_o = \\frac{y_a + y_k}{2} \\implies 0 = \\frac{3 + y_k}{2} \\implies y_k = -3 $$
+                    <p class="font-bold">Жауабы: K нүктесінің координаталары: $(-3, -3)$.</p>
+                `
+            },
+            {
+                id: 5,
+                question: '$A(1;2)$, $B(7;10)$ кесіндісін 1:3 қатынасында бөлетін нүктенің координаттарын табыңыз.',
+                options: ['$(2.5, 4)$', '$(4, 6)$', '$(5.5, 8)$', '$(3, 5)$'],
+                correctAnswer: '$(2.5, 4)$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Кесіндіні берілген $\\lambda = \\frac{1}{3}$ қатынасында бөлетін C нүктесінің координаталары:</p>
+                    $$ x_c = \\frac{x_a + \\lambda x_b}{1 + \\lambda} = \\frac{1 + \\frac{1}{3} \\cdot 7}{1 + \\frac{1}{3}} = \\frac{\\frac{10}{3}}{\\frac{4}{3}} = 2.5 $$
+                    $$ y_c = \\frac{y_a + \\lambda y_b}{1 + \\lambda} = \\frac{2 + \\frac{1}{3} \\cdot 10}{1 + \\frac{1}{3}} = \\frac{\\frac{16}{3}}{\\frac{4}{3}} = 4 $$
+                    <p class="font-bold">Жауабы: Нүктенің координаталары: $(2.5, 4)$.</p>
+                `
+            },
+            {
+                id: 6,
+                question: '$A(3;5)$, $B(11;17)$ кесіндісін 2:1 қатынасында бөлетін нүктенің координаттарын табыңыз.',
+                options: ['$(\\frac{25}{3}, 13)$', '$(7, 11)$', '$(8, 12)$', '$(\\frac{14}{3}, 9)$'],
+                correctAnswer: '$(\\frac{25}{3}, 13)$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Берілген қатынас $\\lambda = \\frac{2}{1} = 2$.</p>
+                    $$ x_c = \\frac{x_a + \\lambda x_b}{1 + \\lambda} = \\frac{3 + 2 \\cdot 11}{1 + 2} = \\frac{25}{3} $$
+                    $$ y_c = \\frac{y_a + \\lambda y_b}{1 + \\lambda} = \\frac{5 + 2 \\cdot 17}{1 + 2} = \\frac{39}{3} = 13 $$
+                    <p class="font-bold">Жауабы: $(\\frac{25}{3}, 13)$.</p>
+                `
+            },
+            {
+                id: 7,
+                question: '$A(0;4)$, $B(8;12)$ кесіндісін 1:1 қатынасында бөлетін нүктенің координаттарын табыңыз.',
+                options: ['$(4, 8)$', '$(8, 16)$', '$(4, 6)$', '$(8, 8)$'],
+                correctAnswer: '$(4, 8)$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>1:1 қатынасы кесіндінің ортасын білдіреді.</p>
+                    $$ x_c = \\frac{0 + 8}{2} = 4 $$
+                    $$ y_c = \\frac{4 + 12}{2} = 8 $$
+                    <p class="font-bold">Жауабы: Нүктенің координаталары: $(4, 8)$.</p>
+                `
+            },
+            {
+                id: 8,
+                question: '$A(2;-1)$, $B(10;7)$ кесіндісін 3:5 қатынасында бөлетін нүктенің координаттарын табыңыз.',
+                options: ['$(5, 2)$', '$(7, 4)$', '$(6, 3)$', '$(8, 5)$'],
+                correctAnswer: '$(5, 2)$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Берілген қатынас $\\lambda = \\frac{3}{5}$.</p>
+                    $$ x_c = \\frac{2 + \\frac{3}{5} \\cdot 10}{1 + \\frac{3}{5}} = \\frac{2+6}{\\frac{8}{5}} = 5 $$
+                    $$ y_c = \\frac{-1 + \\frac{3}{5} \\cdot 7}{1 + \\frac{3}{5}} = \\frac{-1 + \\frac{21}{5}}{\\frac{8}{5}} = \\frac{\\frac{16}{5}}{\\frac{8}{5}} = 2 $$
+                    <p class="font-bold">Жауабы: Нүктенің координаталары: $(5, 2)$.</p>
+                `
+            },
+            {
+                id: 9,
+                question: '$A(-3;6)$, $B(9;-2)$ кесіндісін 4:3 қатынасында бөлетін нүктенің координаттарын табыңыз.',
+                options: ['$(\\frac{27}{7}, \\frac{10}{7})$', '$(3, 2)$', '$(6, 4)$', '$(\\frac{15}{7}, \\frac{12}{7})$'],
+                correctAnswer: '$(\\frac{27}{7}, \\frac{10}{7})$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Берілген қатынас $\\lambda = \\frac{4}{3}$.</p>
+                    $$ x_c = \\frac{-3 + \\frac{4}{3} \\cdot 9}{1 + \\frac{4}{3}} = \\frac{-3+12}{\\frac{7}{3}} = \\frac{27}{7} $$
+                    $$ y_c = \\frac{6 + \\frac{4}{3} \\cdot (-2)}{1 + \\frac{4}{3}} = \\frac{6 - \\frac{8}{3}}{\\frac{7}{3}} = \\frac{\\frac{10}{3}}{\\frac{7}{3}} = \\frac{10}{7} $$
+                    <p class="font-bold">Жауабы: $(\\frac{27}{7}, \\frac{10}{7})$.</p>
+                `
+            },
+            {
+                id: 10,
+                question: '$A(-2;-3)$, $B(6;9)$ кесіндісін 2:3 қатынасында бөлетін нүктенің координаттарын табыңыз.',
+                options: ['$(1.2, 1.8)$', '$(2, 3)$', '$(4, 6)$', '$(0.8, 1.2)$'],
+                correctAnswer: '$(1.2, 1.8)$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Берілген қатынас $\\lambda = \\frac{2}{3}$.</p>
+                    $$ x_c = \\frac{-2 + \\frac{2}{3} \\cdot 6}{1 + \\frac{2}{3}} = \\frac{-2+4}{\\frac{5}{3}} = \\frac{6}{5} = 1.2 $$
+                    $$ y_c = \\frac{-3 + \\frac{2}{3} \\cdot 9}{1 + \\frac{2}{3}} = \\frac{-3 + 6}{\\frac{5}{3}} = \\frac{9}{5} = 1.8 $$
+                    <p class="font-bold">Жауабы: $(1.2, 1.8)$.</p>
+                `
+            },
+            {
+                id: 11,
+                question: '$A(-2;3)$, $B(3;-4)$ нүктелерінің арақашықтығын табыңыз.',
+                options: ['$\\sqrt{74}$', '$\\sqrt{50}$', '$\\sqrt{26}$', '$12$'],
+                correctAnswer: '$\\sqrt{74}$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    $$ d = \\sqrt{(3 - (-2))^2 + (-4 - 3)^2} = \\sqrt{5^2 + (-7)^2} = \\sqrt{25 + 49} = \\sqrt{74} $$
+                    <p class="font-bold">Жауабы: $\\sqrt{74}$.</p>
+                `
+            },
+            {
+                id: 12,
+                question: '$A(a;0)$, $B(b;0)$ нүктелерінің арақашықтығын табыңыз.',
+                options: ['$|b-a|$', '$a+b$', '$a-b$', '$\\sqrt{a^2+b^2}$'],
+                correctAnswer: '$|b-a|$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    $$ d = \\sqrt{(b - a)^2 + (0 - 0)^2} = \\sqrt{(b-a)^2} = |b-a| $$
+                    <p class="font-bold">Жауабы: $|b-a|$.</p>
+                `
+            },
+            {
+                id: 13,
+                question: 'Егер $A(3;4)$, $B(4;x)$ нүктелерінің арақашықтығы 2-ге тең болса, x мәнін табыңыз.',
+                options: ['$4 \\pm\\sqrt{3}$', '$4 \\pm\\sqrt{5}$', '$3$ және $5$', '$4$'],
+                correctAnswer: '$4 \\pm\\sqrt{3}$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    $$ 2 = \\sqrt{(4 - 3)^2 + (x - 4)^2} $$
+                    $$ 4 = 1^2 + (x - 4)^2 \\implies 3 = (x - 4)^2 $$
+                    $$ x - 4 = \\pm\\sqrt{3} \\implies x = 4 \\pm\\sqrt{3} $$
+                    <p class="font-bold">Жауабы: $4 + \\sqrt{3}$ және $4 - \\sqrt{3}$.</p>
+                `
+            },
+            {
+                id: 14,
+                question: '$C(0;m)$ нүктесі $A(-3;5)$, $B(6;4)$ нүктелерінен бірдей қашықтықта болатындай, m шамасының мәнін табыңыз.',
+                options: ['$-9$', '$9$', '$2.5$', '$-4.5$'],
+                correctAnswer: '$-9$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$AC^2=BC^2$ деп аламыз:</p>
+                    $$ (0 - (-3))^2 + (m - 5)^2 = (0 - 6)^2 + (m - 4)^2 $$
+                    $$ 9 + m^2 - 10m + 25 = 36 + m^2 - 8m + 16 $$
+                    $$ 34 - 10m = 52 - 8m \\implies -18 = 2m \\implies m = -9 $$
+                    <p class="font-bold">Жауабы: $m = -9$.</p>
+                `
+            },
+            {
+                id: 15,
+                question: '$(-1;1)$, $(3; 5)$ нүктелерінен бірдей қашықтықта болатын ордината осьіндегі нүктені табыңыз.',
+                options: ['$(0, 4)$', '$(0, 3)$', '$(0, 2.5)$', '$(0, 5)$'],
+                correctAnswer: '$(0, 4)$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Ізделінді нүкте $P(0, y)$. $PA^2 = PB^2$:</p>
+                    $$ (0 - (-1))^2 + (y - 1)^2 = (0 - 3)^2 + (y - 5)^2 $$
+                    $$ 1 + y^2 - 2y + 1 = 9 + y^2 - 10y + 25 $$
+                    $$ 2 - 2y = 34 - 10y \\implies 8y = 32 \\implies y = 4 $$
+                    <p class="font-bold">Жауабы: $(0, 4)$.</p>
+                `
+            },
+            {
+                id: 16,
+                question: '$A(1;2)$ нүктесінен және координат басынан бірдей қашықтықтағы абцисса осьіндегі нүктенің координатасын табыңыз.',
+                options: ['$(2.5, 0)$', '$(2, 0)$', '$(1.5, 0)$', '$(-2.5, 0)$'],
+                correctAnswer: '$(2.5, 0)$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Ізделінді нүкте $P(x, 0)$. Координат басы $O(0,0)$. $PA^2 = PO^2$:</p>
+                    $$ (x - 1)^2 + (0 - 2)^2 = (x - 0)^2 + (0 - 0)^2 $$
+                    $$ x^2 - 2x + 1 + 4 = x^2 \\implies -2x + 5 = 0 \\implies x = 2.5 $$
+                    <p class="font-bold">Жауабы: $(2.5, 0)$.</p>
+                `
+            },
+            {
+                id: 17,
+                question: 'АВ кесіндісінің ортасы $O_{x}$ осьінде жатыр. Егер $A(-4;k;4)$, ал $B(1;-3;n)$ болса, $k^{2}+n^{2}$ мәнін табыңыз.',
+                options: ['$25$', '$5$', '$7$', '$1$'],
+                correctAnswer: '$25$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Ортасы C нүктесі $O_x$ осінде жатқандықтан, оның y және z координаталары нольге тең:</p>
+                    $$ y_c = \\frac{k-3}{2} = 0 \\implies k = 3 $$
+                    $$ z_c = \\frac{4+n}{2} = 0 \\implies n = -4 $$
+                    $$ k^2 + n^2 = 3^2 + (-4)^2 = 9 + 16 = 25 $$
+                    <p class="font-bold">Жауабы: $25$.</p>
+                `
+            },
+            {
+                id: 18,
+                question: '$D(-7;4;-3)$ нүктесінен $O_{x}$ осьіне және yz жазықтығына дейінгі қашықтықтардың қосындысын табыңыз.',
+                options: ['$12$', '$10$', '$14$', '$11$'],
+                correctAnswer: '$12$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>1. $O_x$ осіне дейінгі қашықтық: $d_1 = \\sqrt{y_0^2 + z_0^2} = \\sqrt{4^2 + (-3)^2} = \\sqrt{25} = 5$.</p>
+                    <p>2. yz жазықтығына дейінгі қашықтық: $d_2 = |x_0| = |-7| = 7$.</p>
+                    <p>3. Қосындысы: $d_1 + d_2 = 5 + 7 = 12$.</p>
+                    <p class="font-bold">Жауабы: 12.</p>
+                `
+            },
+            {
+                id: 19,
+                question: '$A(8;3)$ нүктесі арқылы өтетін және $O_x$ осьіне перпендикуляр түзудің теңдеуін табыңыз.',
+                options: ['$x = 8$', '$y = 3$', '$x = 3$', '$y = 8$'],
+                correctAnswer: '$x = 8$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$O_x$ осіне перпендикуляр түзулер вертикаль болады ($x = c$). Түзу $A(8;3)$ арқылы өтетіндіктен, $x$ мәні 8-ге тең.</p>
+                    <p class="font-bold">Жауабы: $x = 8$.</p>
+                `
+            },
+            {
+                id: 20,
+                question: '$B(5;-3)$ нүктесі арқылы өтетін және $O_x$ осіне параллель болатын түзудің теңдеуін табыңыз.',
+                options: ['$y = -3$', '$x = 5$', '$y = 5$', '$x = -3$'],
+                correctAnswer: '$y = -3$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$O_x$ осіне параллель түзулер горизонталь болады ($y=c$). Түзу $B(5;-3)$ арқылы өтетіндіктен, $y$ мәні -3-ке тең.</p>
+                    <p class="font-bold">Жауабы: $y = -3$.</p>
+                `
+            },
+            {
+                id: 21,
+                question: '$C(-6;4)$ нүктесі арқылы өтетін және $O_{y}$ осьіне параллель болатын түзудің теңдеуін табыңыз.',
+                options: ['$x = -6$', '$y = 4$', '$x = 4$', '$y = -6$'],
+                correctAnswer: '$x = -6$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$O_y$ осіне параллель түзулер вертикаль болады ($x=c$). $C(-6;4)$ арқылы өтетіндіктен, $x = -6$.</p>
+                    <p class="font-bold">Жауабы: $x = -6$.</p>
+                `
+            },
+            {
+                id: 22,
+                question: '$A(-7;-2)$ нүктесі арқылы өтетін және $O_{y}$ осьіне перпендикуляр болатын түзудің теңдеуін табыңыз.',
+                options: ['$y = -2$', '$x = -7$', '$y = -7$', '$x = -2$'],
+                correctAnswer: '$y = -2$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$O_y$ осіне перпендикуляр түзулер горизонталь болады ($y=c$). $A(-7;-2)$ арқылы өтетіндіктен, $y = -2$.</p>
+                    <p class="font-bold">Жауабы: $y = -2$.</p>
+                `
+            },
+            {
+                id: 23,
+                question: 'АВ түзуінің теңдеуін құрыңыз, мұндағы $A(5;-3)$, $B(-1;-2)$.',
+                options: ['$x + 6y + 13 = 0$', '$x - 6y - 23 = 0$', '$6x + y - 27 = 0$', '$x - 6y - 7 = 0$'],
+                correctAnswer: '$x + 6y + 13 = 0$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    $$ \\frac{y - y_1}{y_2 - y_1} = \\frac{x - x_1}{x_2 - x_1} $$
+                    $$ \\frac{y - (-3)}{-2 - (-3)} = \\frac{x - 5}{-1 - 5} $$
+                    $$ \\frac{y + 3}{1} = \\frac{x - 5}{-6} $$
+                    $$ -6(y+3) = 1(x-5) \\implies -6y - 18 = x - 5 $$
+                    $$ x + 6y + 13 = 0 $$
+                    <p class="font-bold">Жауабы: $x + 6y + 13 = 0$.</p>
+                `
+            },
+            {
+                id: 24,
+                question: '$A(2;1)$, $B(-3;2)$ нүктелері арқылы өтетін түзудің теңдеуін көрсетіңіз.',
+                options: ['$x+5y-7=0$', '$5x+y-11=0$', '$x-5y+3=0$', '$x+y-3=0$'],
+                correctAnswer: '$x+5y-7=0$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    $$ \\frac{y - 1}{2 - 1} = \\frac{x - 2}{-3 - 2} \\implies \\frac{y - 1}{1} = \\frac{x - 2}{-5} $$
+                    $$ -5(y-1) = x-2 \\implies -5y+5=x-2 \\implies x+5y-7=0 $$
+                    <p class="font-bold">Жауабы: $x+5y-7=0$.</p>
+                `
+            },
+            {
+                id: 25,
+                question: '$A(-3;4)$, $B(6;-2)$ нүктелері арқылы өтетін түзудің теңдеуін көрсетіңіз.',
+                options: ['$2x + 3y - 6 = 0$', '$3x + 2y - 1 = 0$', '$2x - 3y + 18 = 0$', '$3x - 2y + 17 = 0$'],
+                correctAnswer: '$2x + 3y - 6 = 0$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    $$ \\frac{y - 4}{-2 - 4} = \\frac{x - (-3)}{6 - (-3)} \\implies \\frac{y - 4}{-6} = \\frac{x + 3}{9} $$
+                    $$ 9(y-4) = -6(x+3) \\implies 3(y-4) = -2(x+3) $$
+                    $$ 3y - 12 = -2x - 6 \\implies 2x + 3y - 6 = 0 $$
+                    <p class="font-bold">Жауабы: $2x + 3y - 6 = 0$.</p>
+                `
+            },
+            {
+                id: 26,
+                question: '$A(-2;3)$, $B(1;5)$ нүктелері арқылы өтетін түзудің теңдеуін көрсетіңіз.',
+                options: ['$y = \\frac{2}{3}x + \\frac{13}{3}$', '$y = \\frac{3}{2}x + 6$', '$y = -\\frac{2}{3}x + \\frac{5}{3}$', '$y = 2x + 7$'],
+                correctAnswer: '$y = \\frac{2}{3}x + \\frac{13}{3}$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Бұрыштық коэффициент: $k = \\frac{5-3}{1-(-2)} = \\frac{2}{3}$</p>
+                    <p>$y=kx+b$ теңдеуін A(-2,3) нүктесін қоямыз:</p>
+                    $$ 3 = \\frac{2}{3}(-2) + b \\implies 3 = -\\frac{4}{3} + b \\implies b = 3 + \\frac{4}{3} = \\frac{13}{3} $$
+                    <p class="font-bold">Жауабы: $y = \\frac{2}{3}x + \\frac{13}{3}$.</p>
+                `
+            },
+            {
+                id: 27,
+                question: '$A(2;3)$, $B(5;7)$ нүктелері арқылы өтетін түзудің теңдеуін көрсетіңіз.',
+                options: ['$4x-3y+1 = 0$', '$3x-4y+6=0$', '$4x+3y-17=0$', '$3x+4y-18=0$'],
+                correctAnswer: '$4x-3y+1 = 0$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    $$ \\frac{y - 3}{7 - 3} = \\frac{x - 2}{5 - 2} \\implies \\frac{y - 3}{4} = \\frac{x - 2}{3} $$
+                    $$ 3(y-3) = 4(x-2) \\implies 3y-9 = 4x-8 \\implies 4x-3y+1 = 0 $$
+                    <p class="font-bold">Жауабы: $4x-3y+1 = 0$.</p>
+                `
+            },
+            {
+                id: 28,
+                question: '$A(-1;4)$, $B(3;-2)$ нүктелері арқылы өтетін түзудің теңдеуін көрсетіңіз.',
+                options: ['$y = -1.5x + 2.5$', '$y = 1.5x + 5.5$', '$y = -0.5x + 3.5$', '$y = -1.5x - 1$'],
+                correctAnswer: '$y = -1.5x + 2.5$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    $$ k = \\frac{-2-4}{3-(-1)} = \\frac{-6}{4} = -1.5 $$
+                    $$ 4 = -1.5(-1) + b \\implies 4 = 1.5 + b \\implies b = 2.5 $$
+                    <p class="font-bold">Жауабы: $y = -1.5x + 2.5$.</p>
+                `
+            },
+            {
+                id: 29,
+                question: '$A(3;-1)$ $B(-5;4)$ нүктелерінен бірдей қашықтықтағы сызықтың теңдеуін көрсетіңіз.',
+                options: ['$16x - 10y + 31 = 0$', '$8x - 5y + 15 = 0$', '$10x - 16y - 31 = 0$', '$8x + 5y - 19 = 0$'],
+                correctAnswer: '$16x - 10y + 31 = 0$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$K(x,y)$ нүктесі үшін $AK^2=BK^2$:</p>
+                    $$ (x-3)^2 + (y+1)^2 = (x+5)^2 + (y-4)^2 $$
+                    $$ x^2-6x+9 + y^2+2y+1 = x^2+10x+25 + y^2-8y+16 $$
+                    $$ -6x+2y+10 = 10x-8y+41 \\implies 0 = 16x - 10y + 31 $$
+                    <p class="font-bold">Жауабы: $16x - 10y + 31 = 0$.</p>
+                `
+            },
+            {
+                id: 30,
+                question: '$A(0;-3)$, $B(1;0)$ нүктелері берілсе, $AK=BK$ теңдігі орындалатындай $K(x;y)$ нүктелер жиынын көрсетіңіз.',
+                options: ['$x+3y+4=0$', '$x-3y-4=0$', '$3x+y+3=0$', '$x+3y-4=0$'],
+                correctAnswer: '$x+3y+4=0$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    $$ (x-0)^2 + (y+3)^2 = (x-1)^2 + (y-0)^2 $$
+                    $$ x^2 + y^2+6y+9 = x^2-2x+1 + y^2 $$
+                    $$ 6y+9 = -2x+1 \\implies 2x+6y+8=0 \\implies x+3y+4=0 $$
+                    <p class="font-bold">Жауабы: $x+3y+4=0$.</p>
+                `
+            },
+            {
+                id: 31,
+                question: '$A(2;5)$, $B(-4;1)$ нүктелерінен бірдей қашықтықтағы сызықтың теңдеуін көрсетіңіз.',
+                options: ['$3x+2y=3$', '$2x+3y=7$', '$3x-2y=-1$', '$x+y=3$'],
+                correctAnswer: '$3x+2y=3$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    $$ (x-2)^2 + (y-5)^2 = (x+4)^2 + (y-1)^2 $$
+                    $$ x^2-4x+4 + y^2-10y+25 = x^2+8x+16 + y^2-2y+1 $$
+                    $$ -4x-10y+29 = 8x-2y+17 \\implies 12 = 12x + 8y \\implies 3x+2y=3 $$
+                    <p class="font-bold">Жауабы: $3x+2y=3$.</p>
+                `
+            },
+            {
+                id: 32,
+                question: '$A(-1;2)$, $B(3;6)$ нүктелері берілсе, $AK=BK$ теңдігі орындалатындай $K(x;y)$ нүктелер жиынын көрсетіңіз.',
+                options: ['$x+y=5$', '$x-y=-3$', '$y=x+6$', '$y=-x+4$'],
+                correctAnswer: '$x+y=5$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    $$ (x+1)^2 + (y-2)^2 = (x-3)^2 + (y-6)^2 $$
+                    $$ x^2+2x+1 + y^2-4y+4 = x^2-6x+9 + y^2-12y+36 $$
+                    $$ 2x-4y+5 = -6x-12y+45 \\implies 8x+8y = 40 \\implies x+y=5 $$
+                    <p class="font-bold">Жауабы: $x+y=5$.</p>
+                `
+            },
+            {
+                id: 33,
+                question: '$3y+\\sqrt{3}x-2=0$ түзуі мен $O_{x}$ осьі арасындағы сүйір бұрышты табыңыз.',
+                options: ['$30^\\circ$', '$60^\\circ$', '$150^\\circ$', '$120^\\circ$'],
+                correctAnswer: '$30^\\circ$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    $$ 3y = -\\sqrt{3}x + 2 \\implies y = -\\frac{\\sqrt{3}}{3}x + \\frac{2}{3} $$
+                    <p>$k = \\tan(\\alpha) = -\\frac{\\sqrt{3}}{3}$. Бұл $\\alpha = 150^\\circ$ доғал бұрышын береді.</p>
+                    <p>Сүйір бұрыш: $180^\\circ - 150^\\circ = 30^\\circ$.</p>
+                    <p class="font-bold">Жауабы: $30^\\circ$.</p>
+                `
+            },
+            {
+                id: 34,
+                question: '$y+\\sqrt{3}x-1=0$ түзуінің абцисса осьімен жасайтын бұрышын табыңыз.',
+                options: ['$120^\\circ$', '$60^\\circ$', '$30^\\circ$', '$150^\\circ$'],
+                correctAnswer: '$120^\\circ$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    $$ y = -\\sqrt{3}x + 1 $$
+                    <p>Бұрыштық коэффициент $k = \\tan(\\alpha) = -\\sqrt{3}$.</p>
+                    <p>Бұл тангенс мәні $120^\\circ$ бұрышына сәйкес келеді.</p>
+                    <p class="font-bold">Жауабы: $120^\\circ$.</p>
+                `
+            },
+            {
+                id: 35,
+                question: '$x-3y+3=0$ түзуінің $O_{x}$ осьіне көлбеулік бұрышын табыңыз.',
+                options: ['$\\arctan(\\frac{1}{3})$', '$\\arctan(3)$', '$\\arctan(-3)$', '$30^\\circ$'],
+                correctAnswer: '$\\arctan(\\frac{1}{3})$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    $$ 3y = x+3 \\implies y = \\frac{1}{3}x+1 $$
+                    <p>Бұрыштық коэффициент $k = \\tan(\\alpha) = \\frac{1}{3}$.</p>
+                    <p>Көлбеулік бұрышы $\\alpha = \\arctan(\\frac{1}{3})$.</p>
+                    <p class="font-bold">Жауабы: $\\arctan(\\frac{1}{3})$.</p>
+                `
+            },
+            {
+                id: 36,
+                question: '$A(-1;2)$, $B(1;5)$ нүктелерінен өтетін түзудің бұрыштық коэффициентін табыңыз.',
+                options: ['$1.5$', '$3$', '$0.5$', '$-1.5$'],
+                correctAnswer: '$1.5$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    $$ k = \\frac{y_2-y_1}{x_2-x_1} = \\frac{5-2}{1-(-1)} = \\frac{3}{2} = 1.5 $$
+                    <p class="font-bold">Жауабы: $1.5$.</p>
+                `
+            },
+            {
+                id: 37,
+                question: '$A(5;0)$, $B(4;5)$ нүктелерінен өтетін түзудің бұрыштық коэффициентін табыңыз.',
+                options: ['$-5$', '$5$', '$-1$', '$1$'],
+                correctAnswer: '$-5$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    $$ k = \\frac{5-0}{4-5} = \\frac{5}{-1} = -5 $$
+                    <p class="font-bold">Жауабы: $-5$.</p>
+                `
+            },
+            {
+                id: 38,
+                question: '$A(-1;3)$, $B(1;7)$ нүктелерінен өтетін түзудің бұрыштық коэффициентін табыңыз.',
+                options: ['$2$', '$4$', '$0.5$', '$-2$'],
+                correctAnswer: '$2$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    $$ k = \\frac{7-3}{1-(-1)} = \\frac{4}{2} = 2 $$
+                    <p class="font-bold">Жауабы: $2$.</p>
+                `
+            },
+            {
+                id: 39,
+                question: '$A(3;4)$, $B(4;1)$ нүктелерінен өтетін түзудің бұрыштық коэффициентін табыңыз.',
+                options: ['$-3$', '$3$', '$-1/3$', '$1/3$'],
+                correctAnswer: '$-3$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    $$ k = \\frac{1-4}{4-3} = \\frac{-3}{1} = -3 $$
+                    <p class="font-bold">Жауабы: $-3$.</p>
+                `
+            },
+            {
+                id: 40,
+                question: '$A(-2;3)$ нүктесінен өтетін және $y=2x-5$ түзуіне параллель болатын түзудің теңдеуін жазыңыз.',
+                options: ['$y=2x+7$', '$y=2x-5$', '$y=-0.5x+2$', '$y=2x+3$'],
+                correctAnswer: '$y=2x+7$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Параллель түзулердің $k$ коэффициенттері бірдей, $k=2$.</p>
+                    $$ y-y_0=k(x-x_0) \\implies y-3 = 2(x-(-2)) $$
+                    $$ y-3 = 2x+4 \\implies y=2x+7 $$
+                    <p class="font-bold">Жауабы: $y=2x+7$.</p>
+                `
+            },
+            {
+                id: 41,
+                question: '$A(1;4)$ нүктесінен өтетін және $y=3x+2$ түзуіне параллель болатын түзудің теңдеуін жазыңыз.',
+                options: ['$y=3x+1$', '$y=3x+4$', '$y=3x+2$', '$y=-1/3x+13/3$'],
+                correctAnswer: '$y=3x+1$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$k=3$.</p>
+                    $$ y-4 = 3(x-1) \\implies y-4 = 3x-3 \\implies y=3x+1 $$
+                    <p class="font-bold">Жауабы: $y=3x+1$.</p>
+                `
+            },
+            {
+                id: 42,
+                question: '$A(-2;5)$ нүктесінен өтетін және $2x-y+3=0$ түзуіне параллель болатын түзудің теңдеуін жазыңыз.',
+                options: ['$y=2x+9$', '$y=2x+5$', '$y=-0.5x+4$', '$y=2x-9$'],
+                correctAnswer: '$y=2x+9$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Берілген түзу: $y=2x+3$. Оның $k=2$.</p>
+                    $$ y-5 = 2(x-(-2)) \\implies y-5 = 2x+4 \\implies y=2x+9 $$
+                    <p class="font-bold">Жауабы: $y=2x+9$.</p>
+                `
+            },
+            {
+                id: 43,
+                question: '$A(0;-1)$ нүктесінен өтетін және $y=0.5x$ түзуіне параллель болатын түзудің теңдеуін жазыңыз.',
+                options: ['$y=0.5x-1$', '$y=0.5x$', '$y=2x-1$', '$y=-2x-1$'],
+                correctAnswer: '$y=0.5x-1$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$k=0.5$. Нүкте $A(0;-1)$ y-осін қию нүктесі, сондықтан $b=-1$.</p>
+                    $$ y = kx+b \\implies y=0.5x-1 $$
+                    <p class="font-bold">Жауабы: $y=0.5x-1$.</p>
+                `
+            },
+            {
+                id: 44,
+                question: '$A(3;-2)$ нүктесінен өтетін және $4x+2y-1=0$ түзуіне параллель болатын түзудің теңдеуін жазыңыз.',
+                options: ['$y+2x=4$', '$y-2x=-8$', '$y-0.5x=-3.5$', '$y+2x=0$'],
+                correctAnswer: '$y+2x=4$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Берілген түзу: $2y=-4x+1 \\implies y=-2x+0.5$. $k=-2$.</p>
+                    $$ y-(-2) = -2(x-3) \\implies y+2 = -2x+6 \\implies y+2x=4 $$
+                    <p class="font-bold">Жауабы: $y+2x=4$.</p>
+                `
+            },
+            {
+                id: 45,
+                question: '$F(2;3)$ нүктесінен өтетін $y=2x-1$ түзуіне перпендикуляр түзудің теңдеуін көрсетіңіз.',
+                options: ['$y=-0.5x+4$', '$y=2x-1$', '$y=-0.5x+3$', '$y=0.5x+2$'],
+                correctAnswer: '$y=-0.5x+4$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Берілген $k_1=2$. Перпендикуляр түзу $k_2 = -1/k_1 = -1/2 = -0.5$.</p>
+                    $$ y-3 = -0.5(x-2) \\implies y-3 = -0.5x+1 \\implies y=-0.5x+4 $$
+                    <p class="font-bold">Жауабы: $y=-0.5x+4$.</p>
+                `
+            },
+            {
+                id: 46,
+                question: '$D(-3;1)$ нүктесінен өтетін және $3x-y+4=0$ түзуіне перпендикуляр түзудің теңдеуін көрсетіңіз.',
+                options: ['$y=-x/3$', '$y=3x+10$', '$y=-1/3x+1$', '$y=1/3x+2$'],
+                correctAnswer: '$y=-x/3$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Берілген түзу: $y=3x+4$, $k_1=3$. Перпендикуляр түзу $k_2 = -1/3$.</p>
+                    $$ y-1 = -\\frac{1}{3}(x-(-3)) \\implies y-1 = -\\frac{1}{3}(x+3) $$
+                    $$ y-1 = -\\frac{1}{3}x - 1 \\implies y=-x/3 $$
+                    <p class="font-bold">Жауабы: $y=-x/3$.</p>
+                `
+            },
+            {
+                id: 47,
+                question: '$F(4;-2)$ нүктесінен өтетін және $y=-4x+5$ түзуіне перпендикуляр түзудің теңдеуін көрсетіңіз.',
+                options: ['$y=0.25x-3$', '$y=4x-18$', '$y=-4x+14$', '$y=0.25x+3$'],
+                correctAnswer: '$y=0.25x-3$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Берілген $k_1=-4$. Перпендикуляр $k_2=1/4 = 0.25$.</p>
+                    $$ y-(-2) = 0.25(x-4) \\implies y+2 = 0.25x-1 \\implies y=0.25x-3 $$
+                    <p class="font-bold">Жауабы: $y=0.25x-3$.</p>
+                `
+            },
+            {
+                id: 48,
+                question: '$S(0;5)$ нүктесінен өтетін және $2x+6y-1=0$ түзуіне перпендикуляр түзудің теңдеуін көрсетіңіз.',
+                options: ['$y=3x+5$', '$y=-1/3x+5$', '$y=3x-5$', '$y=1/3x+5$'],
+                correctAnswer: '$y=3x+5$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Берілген түзу: $6y=-2x+1 \\implies y=-1/3x+1/6$. $k_1=-1/3$.</p>
+                    <p>Перпендикуляр $k_2=3$. $S(0;5)$ y-осін қию нүктесі, $b=5$.</p>
+                    <p class="font-bold">Жауабы: $y=3x+5$.</p>
+                `
+            },
+            {
+                id: 49,
+                question: '$L(-2;-3)$ нүктесінен өтетін және $x-2y+4=0$ түзуіне перпендикуляр түзудің теңдеуін көрсетіңіз.',
+                options: ['$y+2x=-7$', '$y-0.5x=-2$', '$y=0.5x-2$', '$y=-2x-3$'],
+                correctAnswer: '$y+2x=-7$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Берілген түзу: $2y=x+4 \\implies y=0.5x+2$. $k_1=0.5$.</p>
+                    <p>Перпендикуляр $k_2=-2$.</p>
+                    $$ y-(-3) = -2(x-(-2)) \\implies y+3 = -2(x+2) $$
+                    $$ y+3=-2x-4 \\implies y+2x=-7 $$
+                    <p class="font-bold">Жауабы: $y+2x=-7$.</p>
+                `
+            },
+            {
+                id: 50,
+                question: '$y=-x+5$ және $2x+y-3=0$ түзулерінің қиылысу нүктесі мен $y=3x-2$ және $y=-2x+4$ түзулерінің қиылысу нүктесі арқылы өтетін түзудің теңдеуін құрастырыңыз.',
+                options: ['$27x+16y=58$', '$y = -x+5$', '$y=3x-2$', '$16x+27y=10$'],
+                correctAnswer: '$27x+16y=58$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>1. $P_1$: $2x+(-x+5)-3=0 \\implies x+2=0 \\implies x_1=-2$. $y_1 = -(-2)+5 = 7$. $P_1(-2, 7)$.</p>
+                    <p>2. $P_2$: $3x-2 = -2x+4 \\implies 5x=6 \\implies x_2=1.2$. $y_2 = 3(1.2)-2 = 1.6$. $P_2(1.2, 1.6)$.</p>
+                    <p>3. $P_1, P_2$ арқылы өтетін түзу: $\\frac{y-7}{1.6-7} = \\frac{x+2}{1.2+2} \\implies \\frac{y-7}{-5.4} = \\frac{x+2}{3.2}$</p>
+                    $$ 3.2(y-7) = -5.4(x+2) \\implies 16(y-7) = -27(x+2) $$
+                    $$ 16y-112=-27x-54 \\implies 27x+16y=58 $$
+                    <p class="font-bold">Жауабы: $27x+16y=58$.</p>
+                `
+            },
+            {
+                id: 51,
+                question: '$y=0.5x-3$ және $x+2y+4=0$ түзулерінің қиылысу нүктесі мен $y=4x+1$ және $y=-0.25x-2$ түзулерінің қиылысу нүктесі арқылы өтетін түзудің теңдеуін құрастырыңыз.',
+                options: ['$y=-\\frac{2}{5}x-\\frac{21}{10}$', '$y=0.5x-3$', '$y=4x+1$', '$y=x-3.5$'],
+                correctAnswer: '$y=-\\frac{2}{5}x-\\frac{21}{10}$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>1. $P_1$: $x+2(0.5x-3)+4=0 \\implies x+x-6+4=0 \\implies 2x=2 \\implies x_1=1$. $y_1=0.5(1)-3=-2.5$. $P_1(1, -2.5)$.</p>
+                    <p>2. $P_2$: $4x+1 = -0.25x-2 \\implies 4.25x=-3 \\implies x_2 = -12/17$. $y_2 = 4(-12/17)+1 = -31/17$. $P_2(-12/17, -31/17)$.</p>
+                    <p>3. $P_1(1, -2.5)$ және $P_2(-12/17, -31/17)$ нүктелері арқылы өтетін түзуді тапсақ: $k = \\frac{-2.5 - (-31/17)}{1 - (-12/17)} = \\frac{-42.5/17 + 31/17}{29/17} = \\frac{-11.5}{29} = -0.396 \\approx -2/5$.</p>
+                    $$ y - (-2.5) = -0.4(x-1) \\implies y+2.5 = -0.4x+0.4 \\implies y = -0.4x-2.1 $$
+                    <p class="font-bold">Жауабы: $y=-\\frac{2}{5}x-\\frac{21}{10}$.</p>
+                `
+            },
+            {
+                id: 52,
+                question: '$y=4x-2$ және $2x-y-1=0$ түзулерінің қиылысу нүктесі мен $y=-3x+4$ және $y=x+2$ түзулерінің қиылысу нүктесі арқылы өтетін түзудің теңдеуін құрастырыңыз.',
+                options: ['$x=0.5$', '$y=2.5$', '$y=0.5x+2.25$', '$x+y=3$'],
+                correctAnswer: '$x=0.5$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>1. $P_1$: $2x-(4x-2)-1=0 \\implies -2x+1=0 \\implies x_1=0.5$. $y_1=4(0.5)-2=0$. $P_1(0.5, 0)$.</p>
+                    <p>2. $P_2$: $-3x+4=x+2 \\implies 2=4x \\implies x_2=0.5$. $y_2=0.5+2=2.5$. $P_2(0.5, 2.5)$.</p>
+                    <p>3. Екі нүктенің де абсциссасы бірдей, $x=0.5$. Бұл вертикаль түзу.</p>
+                    <p class="font-bold">Жауабы: $x=0.5$.</p>
+                `
+            },
+            {
+                id: 53,
+                question: '$D(3;2)$ нүктесінен $3x+4y-5=0$ түзуіне дейінгі қашықтықты табыңыз.',
+                options: ['$2.4$', '$12$', '$5$', '$3$'],
+                correctAnswer: '$2.4$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    $$ d = \\frac{|Ax_0+By_0+C|}{\\sqrt{A^2+B^2}} = \\frac{|3(3)+4(2)-5|}{\\sqrt{3^2+4^2}} = \\frac{|9+8-5|}{\\sqrt{25}} = \\frac{12}{5} = 2.4 $$
+                    <p class="font-bold">Жауабы: $2.4$.</p>
+                `
+            },
+            {
+                id: 54,
+                question: '$E(-2;1)$ нүктесінен $x-y+3=0$ түзуіне дейінгі қашықтықты табыңыз.',
+                options: ['$0$', '$\\sqrt{2}$', '$1$', '$2$'],
+                correctAnswer: '$0$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    $$ d = \\frac{|1(-2)-1(1)+3|}{\\sqrt{1^2+(-1)^2}} = \\frac{|-2-1+3|}{\\sqrt{2}} = 0 $$
+                    <p>Қашықтық 0, яғни нүкте түзудің бойында жатыр.</p>
+                    <p class="font-bold">Жауабы: $0$.</p>
+                `
+            },
+            {
+                id: 55,
+                question: '$F(0;4)$ нүктесінен $5x+12y+1=0$ түзуіне дейінгі қашықтықты табыңыз.',
+                options: ['$\\frac{49}{13}$', '$49$', '$13$', '$\\frac{1}{13}$'],
+                correctAnswer: '$\\frac{49}{13}$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    $$ d = \\frac{|5(0)+12(4)+1|}{\\sqrt{5^2+12^2}} = \\frac{|49|}{\\sqrt{169}} = \\frac{49}{13} $$
+                    <p class="font-bold">Жауабы: $\\frac{49}{13}$.</p>
+                `
+            },
+            {
+                id: 56,
+                question: '$G(-1;3)$ нүктесінен $y=2x-1$ түзуіне дейінгі қашықтықты табыңыз.',
+                options: ['$\\frac{6\\sqrt{5}}{5}$', '$\\frac{6}{\\sqrt{3}}$', '$0$', '$\\frac{5\\sqrt{6}}{6}$'],
+                correctAnswer: '$\\frac{6\\sqrt{5}}{5}$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Түзу: $2x-y-1=0$.</p>
+                    $$ d = \\frac{|2(-1)-1(3)-1|}{\\sqrt{2^2+(-1)^2}} = \\frac{|-2-3-1|}{\\sqrt{5}} = \\frac{6}{\\sqrt{5}} = \\frac{6\\sqrt{5}}{5} $$
+                    <p class="font-bold">Жауабы: $\\frac{6\\sqrt{5}}{5}$.</p>
+                `
+            },
+            {
+                id: 57,
+                question: '$y=2x+1$ және $y=-\\frac{1}{2}x+3$ түзулерінің арасындағы бұрышты табыңыз.',
+                options: ['$90^\\circ$', '$0^\\circ$', '$45^\\circ$', '$60^\\circ$'],
+                correctAnswer: '$90^\\circ$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$k_1=2$ және $k_2=-1/2$.</p>
+                    <p>$k_1 \\cdot k_2 = 2 \\cdot (-\\frac{1}{2}) = -1$. Бұл перпендикулярлық шарты.</p>
+                    <p class="font-bold">Жауабы: $90^\\circ$.</p>
+                `
+            },
+            {
+                id: 58,
+                question: '$3x-y+2=0$ және $x+\\sqrt{3}y-5=0$ түзулерінің арасындағы бұрышты табыңыз.',
+                options: ['$75^\\circ$ (немесе $105^\\circ$)', '$30^\\circ$', '$45^\\circ$', '$60^\\circ$'],
+                correctAnswer: '$75^\\circ$ (немесе $105^\\circ$)',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>Бірінші түзу $y = 3x+2$, оның бұрыштық коэффициенті $k_1=3$.</p>
+                    <p>Екінші түзу $\\sqrt{3}y = -x+5 \\implies y = -\\frac{1}{\\sqrt{3}}x + \\frac{5}{\\sqrt{3}}$, оның бұрыштық коэффициенті $k_2=-\\frac{1}{\\sqrt{3}}$.</p>
+                    <p>Екі түзу арасындағы $\\theta$ бұрышының тангенсінің формуласы:</p>
+                    $$\\tan\\theta = \\left| \\frac{k_1-k_2}{1+k_1k_2} \\right|$$
+                    <p>Мәндерді қоямыз:</p>
+                    $$\\tan\\theta = \\left| \\frac{3-(-\\frac{1}{\\sqrt{3}})}{1+3(-\\frac{1}{\\sqrt{3}})} \\right| = \\left| \\frac{3+\\frac{1}{\\sqrt{3}}}{1-\\sqrt{3}} \\right| = 2+\\sqrt{3}$$
+                    <p>$\\tan(75^\\circ) = 2+\\sqrt{3}$ екені белгілі, сондықтан ізделінді сүйір бұрыш $\\theta = 75^\\circ$.</p>
+                    <p class="font-bold">Жауабы: $75^\\circ$.</p>
+                `
+            },
+            {
+                id: 59,
+                question: '$y=\\sqrt{3}x+1$ және $y=\\frac{1}{\\sqrt{3}}x-2$ түзулерінің арасындағы бұрышты табыңыз.',
+                options: ['$30^\\circ$', '$60^\\circ$', '$90^\\circ$', '$0^\\circ$'],
+                correctAnswer: '$30^\\circ$',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    <p>$k_1=\\sqrt{3}$ ($\alpha_1=60^\circ$) және $k_2=1/\\sqrt{3}$ ($\alpha_2=30^\circ$).</p>
+                    <p>Бұрыш: $\\theta = \\alpha_1 - \\alpha_2 = 60^\\circ - 30^\\circ = 30^\\circ$.</p>
+                    <p>Формула: $$ \\tan\\theta = \\left| \\frac{\\sqrt{3}-1/\\sqrt{3}}{1+\\sqrt{3}(1/\\sqrt{3})} \\right| = \\left| \\frac{2/\\sqrt{3}}{2} \\right| = \\frac{1}{\\sqrt{3}} $$</p>
+                    <p class="font-bold">Жауабы: $30^\\circ$.</p>
+                `
+            },
+            {
+                id: 60,
+                question: 'Төбелері $A(-2;3)$, $B(2;0)$, $C(-2;-3)$ нүктелерінде болатын үшбұрыштың түрін анықтаңыз.',
+                options: ['Теңбүйірлі', 'Теңқабырғалы', 'Тікбұрышты', 'Әртүрліқабырғалы'],
+                correctAnswer: 'Теңбүйірлі',
+                solution: `
+                    <p class="font-semibold mb-2">Шешуі:</p>
+                    $$ AB = \\sqrt{(2-(-2))^2 + (0-3)^2} = \\sqrt{4^2+(-3)^2} = \\sqrt{16+9}=5 $$
+                    $$ BC = \\sqrt{(-2-2)^2 + (-3-0)^2} = \\sqrt{(-4)^2+(-3)^2} = \\sqrt{16+9}=5 $$
+                    $$ AC = \\sqrt{(-2-(-2))^2 + (-3-3)^2} = \\sqrt{0^2+(-6)^2} = 6 $$
+                    <p>$AB=BC=5$ болғандықтан, бұл теңбүйірлі үшбұрыш.</p>
+                    <p class="font-bold">Жауабы: Теңбүйірлі.</p>
+                `
+            }
+        ];
+
+        // Utility function to shuffle an array
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const testForm = document.getElementById('test-form');
+            const checkBtn = document.getElementById('check-btn');
+            const retryBtn = document.getElementById('retry-btn');
+            const resultsContainer = document.getElementById('results-container');
+
+            function renderTest() {
+                let formHTML = '';
+                problems.forEach(problem => {
+                    const shuffledOptions = shuffleArray([...problem.options]);
+                    
+                    let optionsHTML = '';
+                    shuffledOptions.forEach(option => {
+                        const optionId = `opt-${problem.id}-${Math.random().toString(36).substr(2, 9)}`;
+                        optionsHTML += `
+                            <label for="${optionId}" class="block p-3 border rounded-lg mt-2 cursor-pointer hover:bg-gray-50">
+                                <input type="radio" id="${optionId}" name="problem-${problem.id}" value="${option}" class="mr-3">
+                                <span>${option}</span>
+                            </label>
+                        `;
+                    });
+
+                    formHTML += `
+                        <div class="problem-card bg-white p-6 rounded-lg shadow-sm" id="problem-card-${problem.id}">
+                            <h2 class="text-xl font-semibold mb-4">№${problem.id}</h2>
+                            <p class="text-gray-700 leading-relaxed">${problem.question}</p>
+                            <div class="options-container mt-4" id="options-${problem.id}">
+                                ${optionsHTML}
+                            </div>
+                            <div class="solution mt-6 border-t pt-4 text-gray-600 leading-relaxed">
+                                ${problem.solution}
+                            </div>
+                        </div>
+                    `;
+                });
+                testForm.innerHTML = formHTML;
+
+                // Render KaTeX for the first time for the entire document
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        {left: '$$', right: '$$', display: true},
+                        {left: '$', right: '$', display: false}
+                    ]
+                });
+            }
+
+            checkBtn.addEventListener('click', function() {
+                let score = 0;
+                const total = problems.length;
+
+                problems.forEach(problem => {
+                    const card = document.getElementById(`problem-card-${problem.id}`);
+                    const solutionDiv = card.querySelector('.solution');
+                    const optionsContainer = document.getElementById(`options-${problem.id}`);
+                    const selectedInput = document.querySelector(`input[name="problem-${problem.id}"]:checked`);
+                    
+                    card.classList.remove('correct', 'incorrect');
+                    optionsContainer.querySelectorAll('label').forEach(label => {
+                        label.classList.remove('correct-answer-label', 'incorrect-answer-label');
+                    });
+
+                    if (selectedInput) {
+                        const selectedLabel = selectedInput.closest('label');
+                        if (selectedInput.value === problem.correctAnswer) {
+                            score++;
+                            card.classList.add('correct');
+                            selectedLabel.classList.add('correct-answer-label');
+                        } else {
+                            card.classList.add('incorrect');
+                            selectedLabel.classList.add('incorrect-answer-label');
+                            const correctInput = optionsContainer.querySelector(`input[value="${CSS.escape(problem.correctAnswer)}"]`);
+                            if (correctInput) {
+                                correctInput.closest('label').classList.add('correct-answer-label');
+                            }
+                        }
+                    } else {
+                        card.classList.add('incorrect');
+                        const correctInput = optionsContainer.querySelector(`input[value="${CSS.escape(problem.correctAnswer)}"]`);
+                        if (correctInput) {
+                            correctInput.closest('label').classList.add('correct-answer-label');
+                        }
+                    }
+                    
+                    optionsContainer.querySelectorAll('input').forEach(input => {
+                        input.disabled = true;
+                    });
+
+                    solutionDiv.style.display = 'block';
+                });
+
+                const percentage = ((score / total) * 100).toFixed(1);
+                resultsContainer.innerHTML = `
+                    <p class="font-bold text-3xl mb-2">Нәтиже: ${score} / ${total}</p>
+                    <p class="text-indigo-600">${percentage}%</p>
+                `;
+                resultsContainer.style.display = 'block';
+                retryBtn.style.display = 'inline-block';
+                checkBtn.style.display = 'none';
+                
+                resultsContainer.scrollIntoView({ behavior: 'smooth' });
+            });
+
+            retryBtn.addEventListener('click', function() {
+                testForm.reset();
+                resultsContainer.style.display = 'none';
+                retryBtn.style.display = 'none';
+                checkBtn.style.display = 'block';
+
+                problems.forEach(problem => {
+                    const card = document.getElementById(`problem-card-${problem.id}`);
+                    card.classList.remove('correct', 'incorrect');
+                    card.querySelector('.solution').style.display = 'none';
+                    
+                    const optionsContainer = document.getElementById(`options-${problem.id}`);
+                    optionsContainer.querySelectorAll('label').forEach(label => {
+                        label.classList.remove('correct-answer-label', 'incorrect-answer-label');
+                        label.querySelector('input').disabled = false;
+                    });
+                });
+                
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Initial render
+            renderTest();
+        });
+    </script>
+</body>
+</html>
+
